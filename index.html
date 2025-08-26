@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kapibara Bakımevi 🦫💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            font-family: 'Comic Sans MS', cursive, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+            overflow-x: hidden;
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 1.5em;
+            animation: floatUp 6s linear infinite;
+            opacity: 0;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(100vh) scale(0);
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) scale(1);
+            }
+            90% {
+                opacity: 1;
+                transform: translateY(10vh) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(0vh) scale(0);
+            }
+        }
+        
+        .header {
+            text-align: center;
+            margin: 20px 0;
+            color: #6b4423;
+            z-index: 10;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.8em;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .love-subtitle {
+            font-size: 1.4em;
+            color: #d63384;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        .game-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            margin: 10px;
+            max-width: 500px;
+            width: 100%;
+            z-index: 10;
+            position: relative;
+        }
+        
+        .capybara-area {
+            background: linear-gradient(135deg, #90EE90 0%, #98FB98 100%);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            margin-bottom: 20px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .capybara {
+            font-size: 8em;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: transform 0.3s;
+            animation: breathe 3s ease-in-out infinite;
+        }
+        
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .capybara:hover {
+            transform: scale(1.2);
+        }
+        
+        .capybara.happy {
+            animation: jump 0.6s ease-in-out;
+        }
+        
+        @keyframes jump {
+            0%, 100% { transform: scale(1) translateY(0); }
+            50% { transform: scale(1.2) translateY(-20px); }
+        }
+        
+        .status-bars {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .status-item {
+            background: rgba(255,255,255,0.8);
+            padding: 12px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .status-label {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #6b4423;
+        }
+        
+        .status-bar {
+            background: #ddd;
+            border-radius: 10px;
+            height: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .status-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+        
+        .happiness-fill { background: linear-gradient(90deg, #ff6b6b, #ffa500); }
+        .hunger-fill { background: linear-gradient(90deg, #32CD32, #7CFC00); }
+        .energy-fill { background: linear-gradient(90deg, #4169E1, #87CEEB); }
+        .cleanliness-fill { background: linear-gradient(90deg, #FF69B4, #DDA0DD); }
+        
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .action-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            border: none;
+            border-radius: 20px;
+            padding: 15px 10px;
+            font-size: 1em;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            user-select: none;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .action-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .btn-feed { background: linear-gradient(45deg, #32CD32, #7CFC00); }
+        .btn-play { background: linear-gradient(45deg, #ff6b6b, #ffa500); }
+        .btn-sleep { background: linear-gradient(45deg, #4169E1, #87CEEB); }
+        .btn-wash { background: linear-gradient(45deg, #FF69B4, #DDA0DD); }
+        
+        .mood-display {
+            background: rgba(255,255,255,0.8);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .mood-text {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #6b4423;
+            margin-bottom: 5px;
+        }
+        
+        .mood-description {
+            color: #8b4513;
+            font-style: italic;
+        }
+        
+        .achievements {
+            background: rgba(255,255,255,0.8);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .achievement-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #6b4423;
+        }
+        
+        .achievement-list {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .achievement {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #8b4513;
+            font-weight: bold;
+            animation: shine 2s ease-in-out infinite;
+        }
+        
+        @keyframes shine {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .time-display {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: rgba(255,255,255,0.7);
+            padding: 8px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            color: #6b4423;
+            font-weight: bold;
+        }
+        
+        .message-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255,255,255,0.95);
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 100;
+            text-align: center;
+            display: none;
+            animation: popIn 0.5s ease-out;
+        }
+        
+        @keyframes popIn {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 { font-size: 2.2em; }
+            .capybara { font-size: 6em; }
+            .action-buttons { grid-template-columns: 1fr; }
+            .status-bars { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="heartsContainer"></div>
+    
+    <div class="header">
+        <h1>🦫 Kapibara Bakımevi 🦫</h1>
+        <div class="love-subtitle">Sevgilimin özel kapibara'sı 💖</div>
+    </div>
+    
+    <div class="game-container">
+        <div class="time-display" id="timeDisplay">Gün 1</div>
+        
+        <div class="capybara-area">
+            <div class="capybara" id="capybara" onclick="petCapybara()">🦫</div>
+            <div id="capybaraName" style="font-size: 1.2em; color: #6b4423; font-weight: bold;">Pamuk</div>
+        </div>
+        
+        <div class="mood-display">
+            <div class="mood-text" id="moodText">😊 Mutlu</div>
+            <div class="mood-description" id="moodDescription">Pamuk şu anda çok mutlu görünüyor!</div>
+        </div>
+        
+        <div class="status-bars">
+            <div class="status-item">
+                <div class="status-label">💖 Mutluluk</div>
+                <div class="status-bar">
+                    <div class="status-fill happiness-fill" id="happinessBar" style="width: 80%"></div>
+                </div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">🍃 Açlık</div>
+                <div class="status-bar">
+                    <div class="status-fill hunger-fill" id="hungerBar" style="width: 60%"></div>
+                </div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">⚡ Enerji</div>
+                <div class="status-bar">
+                    <div class="status-fill energy-fill" id="energyBar" style="width: 70%"></div>
+                </div>
+            </div>
+            <div class="status-item">
+                <div class="status-label">🛁 Temizlik</div>
+                <div class="status-bar">
+                    <div class="status-fill cleanliness-fill" id="cleanlinessBar" style="width: 90%"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="action-btn btn-feed" onclick="feedCapybara()">
+                🥬 Besle
+            </button>
+            <button class="action-btn btn-play" onclick="playWithCapybara()">
+                🎾 Oyna
+            </button>
+            <button class="action-btn btn-sleep" onclick="sleepCapybara()">
+                😴 Uykusu
+            </button>
+            <button class="action-btn btn-wash" onclick="washCapybara()">
+                🛁 Yıka
+            </button>
+        </div>
+        
+        <div class="achievements">
+            <div class="achievement-title">🏆 Başarılar</div>
+            <div class="achievement-list" id="achievementList">
+                <div class="achievement">💕 İlk Sevgi</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="message-popup" id="messagePopup">
+        <div id="messageText">Mesaj</div>
+    </div>
+
+    <script>
+        // Oyun değişkenleri
+        let happiness = 80;
+        let hunger = 60;
+        let energy = 70;
+        let cleanliness = 90;
+        let day = 1;
+        let achievements = ['💕 İlk Sevgi'];
+        let lastActionTime = Date.now();
+        
+        // Kapibara durumları
+        const moods = {
+            veryHappy: {emoji: '😍', text: 'Çok Mutlu', desc: 'Pamuk kendini çok özel hissediyor!'},
+            happy: {emoji: '😊', text: 'Mutlu', desc: 'Pamuk şu anda çok mutlu görünüyor!'},
+            normal: {emoji: '😐', text: 'Normal', desc: 'Pamuk sakin ve huzurlu.'},
+            tired: {emoji: '😴', text: 'Yorgun', desc: 'Pamuk biraz dinlenmeye ihtiyacı var.'},
+            hungry: {emoji: '🤤', text: 'Aç', desc: 'Pamuk bir şeyler yemek istiyor.'},
+            dirty: {emoji: '😷', text: 'Kirli', desc: 'Pamuk temizlenmeye ihtiyacı var.'},
+            sad: {emoji: '😢', text: 'Üzgün', desc: 'Pamuk ilgiye ihtiyacı var.'}
+        };
+        
+        // Kalp animasyonu oluştur
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = ['💖', '💕', '💝', '❤️', '💗'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            
+            document.getElementById('heartsContainer').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+        
+        // Sürekli kalp yağmuru
+        setInterval(createFloatingHeart, 2000);
+        
+        // UI güncelleme
+        function updateUI() {
+            document.getElementById('happinessBar').style.width = happiness + '%';
+            document.getElementById('hungerBar').style.width = hunger + '%';
+            document.getElementById('energyBar').style.width = energy + '%';
+            document.getElementById('cleanlinessBar').style.width = cleanliness + '%';
+            document.getElementById('timeDisplay').textContent = `Gün ${day}`;
+            
+            // Mood güncelleme
+            let currentMood = moods.normal;
+            
+            if (happiness >= 90) currentMood = moods.veryHappy;
+            else if (happiness >= 60) currentMood = moods.happy;
+            else if (happiness < 30) currentMood = moods.sad;
+            else if (energy < 30) currentMood = moods.tired;
+            else if (hunger < 30) currentMood = moods.hungry;
+            else if (cleanliness < 30) currentMood = moods.dirty;
+            
+            document.getElementById('moodText').textContent = currentMood.emoji + ' ' + currentMood.text;
+            document.getElementById('moodDescription').textContent = currentMood.desc;
+            
+            // Başarıları güncelle
+            checkAchievements();
+        }
+        
+        // Başarı kontrolleri
+        function checkAchievements() {
+            const achievementList = document.getElementById('achievementList');
+            
+            if (happiness >= 95 && !achievements.includes('🌟 Süper Mutlu')) {
+                achievements.push('🌟 Süper Mutlu');
+                showMessage('🎉 Yeni başarı: Süper Mutlu! 🌟');
+            }
+            
+            if (day >= 5 && !achievements.includes('📅 5 Gün')) {
+                achievements.push('📅 5 Gün');
+                showMessage('🎉 5 gün geçti! Harika bakım! 📅');
+            }
+            
+            if (hunger >= 90 && energy >= 90 && cleanliness >= 90 && happiness >= 90 && !achievements.includes('👑 Mükemmel Bakım')) {
+                achievements.push('👑 Mükemmel Bakım');
+                showMessage('🎉 Mükemmel bakım başarısı! 👑');
+            }
+            
+            // Başarıları göster
+            achievementList.innerHTML = achievements.map(achievement => 
+                `<div class="achievement">${achievement}</div>`
+            ).join('');
+        }
+        
+        // Mesaj göster
+        function showMessage(message) {
+            document.getElementById('messageText').textContent = message;
+            const popup = document.getElementById('messagePopup');
+            popup.style.display = 'block';
+            
+            setTimeout(() => {
+                popup.style.display = 'none';
+            }, 2000);
+        }
+        
+        // Kapibara'yı okşa
+        function petCapybara() {
+            document.getElementById('capybara').className = 'capybara happy';
+            happiness = Math.min(100, happiness + 5);
+            showMessage('💖 Pamuk çok seviyor bu sevgiyi!');
+            updateUI();
+            
+            setTimeout(() => {
+                document.getElementById('capybara').className = 'capybara';
+            }, 600);
+        }
+        
+        // Besle
+        function feedCapybara() {
+            if (Date.now() - lastActionTime < 3000) return;
+            lastActionTime = Date.now();
+            
+            hunger = Math.min(100, hunger + 30);
+            happiness = Math.min(100, happiness + 10);
+            energy = Math.min(100, energy + 5);
+            
+            showMessage('🥬 Pamuk marul yemeyi çok seviyor!');
+            petCapybara();
+            updateUI();
+        }
+        
+        // Oyna
+        function playWithCapybara() {
+            if (Date.now() - lastActionTime < 3000) return;
+            lastActionTime = Date.now();
+            
+            happiness = Math.min(100, happiness + 20);
+            energy = Math.max(0, energy - 15);
+            hunger = Math.max(0, hunger - 10);
+            cleanliness = Math.max(0, cleanliness - 5);
+            
+            const games = [
+                '🎾 Pamuk topla oynamayı seviyor!',
+                '🏃 Pamuk koşmayı çok eğlenceli buluyor!',
+                '🎪 Pamuk akrobatik hareketler yapıyor!',
+                '🎭 Pamuk seninle oyun oynuyor!'
+            ];
+            
+            showMessage(games[Math.floor(Math.random() * games.length)]);
+            petCapybara();
+            updateUI();
+        }
+        
+        // Uyku
+        function sleepCapybara() {
+            if (Date.now() - lastActionTime < 3000) return;
+            lastActionTime = Date.now();
+            
+            energy = Math.min(100, energy + 40);
+            happiness = Math.min(100, happiness + 5);
+            
+            showMessage('😴 Pamuk tatlı rüyalar görüyor...');
+            
+            // Uyku animasyonu
+            document.getElementById('capybara').textContent = '😴';
+            setTimeout(() => {
+                document.getElementById('capybara').textContent = '🦫';
+                updateUI();
+            }, 3000);
+        }
+        
+        // Yıka
+        function washCapybara() {
+            if (Date.now() - lastActionTime < 3000) return;
+            lastActionTime = Date.now();
+            
+            cleanliness = Math.min(100, cleanliness + 30);
+            happiness = Math.min(100, happiness + 10);
+            
+            showMessage('🛁 Pamuk banyo yapmayı seviyor!');
+            petCapybara();
+            updateUI();
+        }
+        
+        // Zaman geçişi
+        function passTime() {
+            hunger = Math.max(0, hunger - 2);
+            energy = Math.max(0, energy - 1);
+            cleanliness = Math.max(0, cleanliness - 1);
+            
+            // Duruma göre mutluluk değişimi
+            if (hunger < 20 || energy < 20 || cleanliness < 20) {
+                happiness = Math.max(0, happiness - 3);
+            } else {
+                happiness = Math.max(0, happiness - 1);
+            }
+            
+            updateUI();
+            
+            // Her 60 saniye yeni gün
+            setTimeout(() => {
+                day++;
+                updateUI();
+            }, 60000);
+        }
+        
+        // Oyunu başlat
+        function initGame() {
+            updateUI();
+            
+            // Her 10 saniyede zaman geçir
+            setInterval(passTime, 10000);
+            
+            showMessage('💖 Pamuk seni bekliyor! Ona iyi bak!');
+        }
+        
+        // Sayfa yüklendiğinde başlat
+        initGame();
+    </script>
+</body>
+</html>
